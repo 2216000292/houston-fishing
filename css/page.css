@@ -1,0 +1,33 @@
+/* 独立页面（现场抓拍）：沿用 style.css 的颜色变量和卡片风格 */
+body.sub-page { padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+.sp-bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 8px;
+  padding: calc(8px + env(safe-area-inset-top)) 12px 8px; background: var(--tabbar);
+  -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); border-bottom: 1px solid var(--line); }
+.sp-back { display: inline-flex; align-items: center; gap: 2px; min-height: 40px; padding: 0 8px; border-radius: 10px;
+  color: var(--primary); font-size: 17px; font-weight: 600; text-decoration: none; }
+.sp-back span { font-size: 26px; line-height: 1; margin-top: -2px; }
+.sp-title { flex: 1; text-align: center; font-size: 16px; font-weight: 700; margin-right: 64px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sp-main { max-width: 640px; margin: 0 auto; padding: 16px 16px 0; }
+.sp-main h1 { margin: 4px 0 2px; font-size: 26px; font-weight: 800; letter-spacing: -.01em; }
+.sp-en { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+.sp-h { margin: 20px 0 8px; font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+.sp-p { margin: 0 0 10px; font-size: 15.5px; line-height: 1.7; }
+
+/* 现场抓拍：图片上不叠任何标签，避免挡住原图的 Logo、水印和摄像头时间戳 */
+.snap-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #0b1220; box-shadow: var(--shadow); }
+.snap-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.snap-img[hidden], .snap-msg[hidden] { display: none; }
+.snap-msg { position: absolute; inset: 0; display: grid; place-items: center; color: #94a3b8; font-size: 13.5px; }
+.snap-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+.snap-tag { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 6px; background: var(--primary-soft); color: var(--primary);
+  font-size: 11px; font-weight: 800; letter-spacing: .1em; }
+.snap-time { font-variant-numeric: tabular-nums; }
+.snap-btn { display: block; width: 100%; min-height: 44px; margin-top: 10px; border: 0; border-radius: 12px; background: var(--card); color: var(--primary);
+  box-shadow: var(--shadow); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; transition: color .2s, opacity .2s; }
+.snap-btn:active:not(:disabled) { transform: scale(.98); }
+.snap-btn:disabled { color: var(--muted); opacity: .7; cursor: default; font-variant-numeric: tabular-nums; }
+.snap-note { margin: 12px 2px 0; font-size: 12.5px; line-height: 1.65; color: var(--muted); }
+.snap-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 2px 0; padding: 0; list-style: none; font-size: 13px; }
+.snap-links a { display: inline-block; padding: 4px 0; color: var(--primary); text-decoration: none; }
+.snap-links .ext { font-size: .85em; margin-left: 1px; }
+
