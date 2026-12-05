@@ -1361,3 +1361,21 @@ a.sp-act { text-decoration: none; } .sp-act .ext { margin-left: 2px; }
   border: 1.5px dashed var(--line); color: var(--muted); font-size: 14px; font-weight: 600; background: var(--card); }
 .vid-soon + .yt-cap .yt-cap-n { background: #1d63e0; }
 .vid-soon + .yt-cap { margin-top: 18px; }
+
+/* 摄像头暂时不可用的弹窗 */
+.cam-off { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 24px;
+  background: rgba(15,23,42,0); transition: background .2s; }
+.cam-off.show { background: rgba(15,23,42,.45); }
+.cam-off-card { width: min(100%, 320px); padding: 22px 20px 16px; border-radius: 18px; background: var(--card); color: var(--text);
+  text-align: center; box-shadow: 0 20px 50px -12px rgba(0,0,0,.35); transform: translateY(10px) scale(.97); opacity: 0;
+  transition: transform .2s, opacity .2s; }
+.cam-off.show .cam-off-card { transform: none; opacity: 1; }
+.cam-off-ic { width: 48px; height: 48px; margin: 0 auto 10px; border-radius: 999px; display: grid; place-items: center;
+  background: var(--primary-soft); color: var(--muted); }
+.cam-off-ic svg { width: 24px; height: 24px; }
+.cam-off-card h3 { margin: 0 0 6px; font-size: 17px; }
+.cam-off-card p { margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.cam-off-ok { width: 100%; min-height: 44px; border: 0; border-radius: 12px; background: var(--primary); color: #fff;
+  font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .cam-off, .cam-off-card { transition: none; } }
+.cam-off[hidden] { display: none; }

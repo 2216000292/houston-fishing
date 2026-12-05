@@ -960,3 +960,29 @@ document.querySelectorAll('a.sp-wx').forEach(a => a.addEventListener('click', ()
   const card = a.closest('[data-detail]'), t = card && card.querySelector('h3');
   if (window.statEvent) window.statEvent('天气潮汐', { 钓点: t ? t.textContent.trim() : '未知', 位置: '钓点卡片' });
 }));
+
+// ---------- 暂时不可用的摄像头（288 新堤）：点了不跳转，弹窗说明 ----------
+(() => {
+  let box;
+  function close() { if (!box) return; box.classList.remove('show'); setTimeout(() => { box.hidden = true; }, 200); }
+  function open() {
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'cam-off'; box.hidden = true;
+      box.innerHTML = '<div class="cam-off-card" role="alertdialog" aria-modal="true" aria-labelledby="cam-off-t">' +
+        '<div class="cam-off-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/><path d="M3 3l18 18"/></svg></div>' +
+        '<h3 id="cam-off-t">实时监控暂时不可用</h3>' +
+        '<p>这个摄像头目前看不了，恢复后我们会第一时间更新。</p>' +
+        '<button type="button" class="cam-off-ok">知道了</button></div>';
+      document.body.appendChild(box);
+      box.addEventListener('click', e => { if (e.target === box || e.target.closest('.cam-off-ok')) close(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && box && !box.hidden) close(); });
+    }
+    box.hidden = false; requestAnimationFrame(() => box.classList.add('show'));
+    box.querySelector('.cam-off-ok').focus();
+  }
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a.cam[data-unavailable]'); if (!a) return;
+    e.preventDefault(); e.stopPropagation(); open();
+  });
+})();
