@@ -971,8 +971,7 @@ document.querySelectorAll('a.sp-wx').forEach(a => a.addEventListener('click', ()
       box.className = 'cam-off'; box.hidden = true;
       box.innerHTML = '<div class="cam-off-card" role="alertdialog" aria-modal="true" aria-labelledby="cam-off-t">' +
         '<div class="cam-off-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/><path d="M3 3l18 18"/></svg></div>' +
-        '<h3 id="cam-off-t">实时监控暂时不可用</h3>' +
-        '<p>这个摄像头目前看不了，恢复后我们会第一时间更新。</p>' +
+        '<p id="cam-off-t">这个摄像头目前看不了，恢复后我们会第一时间更新。</p>' +
         '<button type="button" class="cam-off-ok">知道了</button></div>';
       document.body.appendChild(box);
       box.addEventListener('click', e => { if (e.target === box || e.target.closest('.cam-off-ok')) close(); });

@@ -1374,7 +1374,7 @@ a.sp-act { text-decoration: none; } .sp-act .ext { margin-left: 2px; }
   background: var(--primary-soft); color: var(--muted); }
 .cam-off-ic svg { width: 24px; height: 24px; }
 .cam-off-card h3 { margin: 0 0 6px; font-size: 17px; }
-.cam-off-card p { margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.cam-off-card p { margin: 0 0 16px; font-size: 15px; line-height: 1.6; color: var(--text); }
 .cam-off-ok { width: 100%; min-height: 44px; border: 0; border-radius: 12px; background: var(--primary); color: #fff;
   font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .cam-off, .cam-off-card { transition: none; } }
