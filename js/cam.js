@@ -35,9 +35,21 @@
       if (left <= 0) { clearInterval(cd); btn.disabled = false; btn.textContent = label; }
       else btn.textContent = left + ' 秒后可再刷新';
     }, 1000);
-    try { if (window.umami) window.umami.track('现场抓拍', { 钓点: box.dataset.spot || '', 操作: '刷新' }); } catch (_) {}
+    track('刷新');
   });
+  // 统计（Umami）：打开抓拍页面、点「刷新画面」。Umami 脚本是延迟加载的，没加载好就排队，加载好再发
+  const queue = [];
+  function track(op) {
+    const ev = ['现场抓拍', { 钓点: box.dataset.spot || '', 操作: op }];
+    if (window.umami && window.umami.track) { try { window.umami.track(...ev); } catch (_) {} }
+    else queue.push(ev);
+  }
+  (function flush(n) {
+    if (window.umami && window.umami.track) { queue.splice(0).forEach(ev => { try { window.umami.track(...ev); } catch (_) {} }); return; }
+    if (n < 40) setTimeout(() => flush(n + 1), 250);
+  })(0);
   load();
+  track('打开');
   // 返回：从本站点进来就退回上一页（回到原来的滚动位置），否则回钓点页
   const back = document.querySelector('.sp-back');
   if (back) back.addEventListener('click', e => {
